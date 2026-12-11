@@ -3,9 +3,28 @@
 The version is `TugboatVersion.current` in `TugboatVersion.swift`; the newest
 entry here must match it.
 
+## 0.1.5
+
+Unreleased.
+
+- The first tap after a rotation or a window resize (split view, Stage Manager) has a `position` (BLE-625). The
+  session engine now takes a forced capture as soon as the capture boundary changes, so the tap has a before-frame
+  of the new boundary; before, it had no `beforeFrame` and no `position` until another capture landed. One extra
+  frame (trigger `manual`) per boundary change, in the foreground only. No API change.
+- `TugboatConfig.capturePixelRatio` (default `0.75`, unchanged), `captureMaxWidth`, `captureMaxHeight` (default `nil`)
+  and `degradedCaptureScale` (default `0.8`), with Flutter's `TugboatReplayConfig` names and meaning: JPEG pixels per
+  point of a replay frame, lowered so the key window (its bounds when the capture is requested) fits the width and
+  height limits, then times `degradedCaptureScale` while the screenshot budget is exceeded. The ratio is never above
+  the screen's scale (no upscaling; bounded before the degraded scale) and at most 4.0. A non-finite, zero or negative
+  ratio, a non-positive limit or a scale outside (0, 1] is the default, with a warning when a session starts. Mask rectangles and
+  pointer facts are in points and do not depend on it. The defaults capture exactly as 0.1.4.
+  Flutter has no upper bound and checks the values only in debug builds; the defaults are the same.
+- `engine.configure` now always states `capture.degradedScale` (0.8 by default, the engine's own default).
+- The new `init` parameters are last and defaulted, so existing calls compile unchanged.
+
 ## 0.1.4
 
-Unreleased. The first release for Swift Package Manager, from the mirror
+Released 2026-12-08 (`apple-host-v0.1.4`, main at f9d8415). The first release for Swift Package Manager, from the mirror
 [blendto/tugboat-ios-sdk](https://github.com/blendto/tugboat-ios-sdk) (tag `0.1.4`). Not on CocoaPods trunk (read-only from
 2 December 2026): 0.1.3 stays the last pod, and `Tugboat.podspec` stays at 0.1.3. It also ships vendored in the React
 Native package.

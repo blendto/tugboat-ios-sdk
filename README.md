@@ -12,7 +12,7 @@ In Xcode: **File > Add Package Dependencies**, enter
 target. In a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/blendto/tugboat-ios-sdk", from: "0.1.4"),
+.package(url: "https://github.com/blendto/tugboat-ios-sdk", from: "0.1.5"),
 // in your target's dependencies:
 .product(name: "Tugboat", package: "tugboat-ios-sdk"),
 ```
